@@ -1,12 +1,13 @@
 import React from 'react';
 
-interface TextInputProps{
-  value: string;
-  setValue: React.Dispatch<React.SetStateAction<string>>;
+interface TextInputProps<T extends string | number>{
+  value: T;
+  setValue: React.Dispatch<React.SetStateAction<any>>;
   placeholder?: string;
   className?: string;
+  type?: "text" | "number" | "password";
 }
-function TextInput({ value, setValue, placeholder, className }: TextInputProps) {
+function TextInput<T extends string | number>({ value, setValue, placeholder, className, type = "text", }: TextInputProps<T>) {
   return (
     <input
     className={className}
@@ -14,7 +15,7 @@ function TextInput({ value, setValue, placeholder, className }: TextInputProps) 
       placeholder={placeholder}
       value={value}
       required
-      onChange={(e) => setValue(e.target.value)}
+      onChange={(e) => setValue((type === "number" ? Number(e.target.value) : e.target.value) as T)}
     />
   );
 }

@@ -1,13 +1,13 @@
 import React from 'react'
 
-interface Product{
+interface Product {
   id: number;
   title: string;
   price: number;
   thumbnail: string;
 }
 
-interface ProductsCardProps{
+interface ProductsCardProps {
   product: Product;
   onAddToCart: (product: Product) => void;
 }
@@ -18,7 +18,10 @@ function ProductsCard({ product, onAddToCart }: ProductsCardProps) {
       <img className='w-24' src={product.thumbnail} alt={product.title} />
       <h3 className='font-bold mb-6 text-xl'>{product.title}</h3>
       <p className='font-semibold mb-6 text-xl'>N{product.price}</p>
-      <button className='bg-green-700 hover:bg-green-800 transition ease delay-150 text-white text-lg font-semibold py-2 px-4 rounded-lg ' onClick={() => onAddToCart(product)}>Add to Cart</button>
+      <button className='bg-green-700 hover:bg-green-800 transition ease delay-150 text-white text-lg font-semibold py-2 px-4 rounded-lg '
+        onClick={() => onAddToCart(product)}>
+        Add to Cart
+      </button>
     </div>
   )
 }
