@@ -1,8 +1,8 @@
 import { useContext, useState, FormEvent } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
+import { AuthContext } from '../../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import LoginFormFields from '../components/LoginFormFields';
-import LoginButtons from '../components/LoginButtons';
+import LoginButtons from '../../../components/LoginButtons';
 
 function LoginForm() {
   const { login } = useContext(AuthContext)!;

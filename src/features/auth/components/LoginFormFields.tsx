@@ -1,6 +1,6 @@
 import React, { type SetStateAction } from 'react';
-import TextInput from './TextInput';
-import PasswordInput from './PasswordInput';
+import TextInput from '../../../components/TextInput';
+import PasswordInput from '../../../components/PasswordInput';
 
 interface LoginFormFieldsProps{
   username: string;

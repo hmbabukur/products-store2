@@ -1,8 +1,8 @@
 import { useContext, useState } from 'react';
-import { CartContext } from '../contexts/CartContext';
+import { CartContext } from '../../../contexts/CartContext';
 import ProductCard from '../components/ProductsCard';
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import TextInput from '../components/TextInput';
+import TextInput from '../../../components/TextInput';
 
 interface Product {
   id: number;
@@ -16,7 +16,7 @@ async function fetchProducts(): Promise<Product[]> {
   const res = await fetch("https://dummyjson.com/products");
   const data = await res.json();
   return data.products;
-}
+} 
 
 async function createProduct(newProduct: Omit<Product, "id">): Promise<Product> {
   const res = await fetch("https://dummyjson.com/products/add", {
@@ -24,7 +24,7 @@ async function createProduct(newProduct: Omit<Product, "id">): Promise<Product> 
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newProduct),
   });
-
+  
   return res.json();
 }
 
@@ -32,7 +32,7 @@ function ProductList() {
   const queryClient = useQueryClient();
 
   const { data: products, isLoading, isError, error } = useQuery<Product[]>({
-    queryKey: ["products"],
+    queryKey: ["products"], 
     queryFn: fetchProducts,
   });
 
@@ -46,7 +46,7 @@ function ProductList() {
       );
       alert("Product created!");
     }
-  })
+  }) 
 
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
@@ -65,14 +65,14 @@ function ProductList() {
   }
 
   if (isError) {
-    return <p className=' text-center text-xl mt-10 text-red-500'>Error message: {error.message}</p>
+    return <p className='text-center text-xl mt-10 text-red-500'>Error message: {error.message}</p>
   }
 
   return (
     <div>
       <form
         onSubmit={handleSubmit}
-        className="mb-6 flex flex-row gap-4 max-w-md justify-center mx-auto mt-5"
+        className="mb-6 flex md:flex-row gap-4 max-w-md justify-center mx-auto mt-5"
       >
         <TextInput
           className="px-4 py-2 border-gray-400 border-2 rounded-lg focus:outline-none focus:border-green-500"

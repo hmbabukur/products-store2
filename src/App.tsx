@@ -1,11 +1,11 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
-import Navbar from './pages/Navbar';
-import ProductList from './pages/ProductList';
-import Cart from './pages/Cart';
-import LoginForm from './pages/LoginForm';
-import Checkout from './pages/Checkout';
+import Navbar from './components/Navbar';
+import ProductList from './features/products/pages/ProductList';
+import Cart from './features/cart/pages/Cart';
+import LoginForm from './features/auth/pages/LoginForm';
+import Checkout from './features/checkout/pages/Checkout';
 
 function App() {
   return (

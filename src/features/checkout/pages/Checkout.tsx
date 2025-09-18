@@ -1,8 +1,8 @@
 import { useState, useContext, useEffect } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
-import { CartContext } from '../contexts/CartContext';
+import { AuthContext } from '../../../contexts/AuthContext';
+import { CartContext } from '../../../contexts/CartContext';
 import { useNavigate } from 'react-router-dom';
-import LoginModal from './LoginModal';
+import LoginModal from '../../../features/auth/pages/LoginModal';
 
 interface CartItem{
   id: number;
