@@ -3,41 +3,18 @@ import { CartContext } from '../../../contexts/CartContext';
 import ProductCard from '../components/ProductsCard';
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import TextInput from '../../../components/TextInput';
-
-interface Product {
-  id: number;
-  title: string;
-  price: number;
-  thumbnail: string;
-}
-
-async function fetchProducts(): Promise<Product[]> {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  const res = await fetch("https://dummyjson.com/products");
-  const data = await res.json();
-  return data.products;
-} 
-
-async function createProduct(newProduct: Omit<Product, "id">): Promise<Product> {
-  const res = await fetch("https://dummyjson.com/products/add", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(newProduct),
-  });
-  
-  return res.json();
-}
+import { fetchProducts, createProduct, Product } from "../../../api/products";
 
 function ProductList() {
   const queryClient = useQueryClient();
+  const { addToCart } = useContext(CartContext)!;
 
   const { data: products, isLoading, isError, error } = useQuery<Product[]>({
     queryKey: ["products"], 
     queryFn: fetchProducts,
   });
 
-  const { addToCart } = useContext(CartContext)!;
-
+  
   const { mutate: addProduct, isPending } = useMutation({
     mutationFn: createProduct,
     onSuccess: (created) => {
@@ -72,7 +49,7 @@ function ProductList() {
     <div>
       <form
         onSubmit={handleSubmit}
-        className="mb-6 flex md:flex-row gap-4 max-w-md justify-center mx-auto mt-5"
+        className="mb-6 flex flex-col md:flex-row gap-4 md:max-w-md max-w-sm justify-center mx-auto mt-5"
       >
         <TextInput
           className="px-4 py-2 border-gray-400 border-2 rounded-lg focus:outline-none focus:border-green-500"
